@@ -986,6 +986,7 @@ def start_vehicle(binary, opts, stuff, spawns=None):
     else:
         model = stuff["model"]
     cmd.extend(["--model", model])
+    cmd.extend(stuff.get("sitl_extra_args", []))
     cmd.extend(["--speedup", str(opts.speedup)])
     if opts.sysid is not None:
         cmd.extend(["--sysid", str(opts.sysid)])
